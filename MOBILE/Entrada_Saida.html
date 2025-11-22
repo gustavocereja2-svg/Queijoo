@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipo de Movimentação</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #fff0e1;
+        }
+
+        .navbar-custom {
+            background-color: #b50000;
+        }
+
+        .form-container {
+            max-width: 750px;
+            width: 100%;
+        }
+
+        .btn-custom {
+            background-color: #d40000;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 20px 10px;
+            }
+
+            .btn-group-mobile {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn-group-mobile .btn {
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="../LAYOUT/queijo.png" alt="Logo" height="60" width="60">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="../PAGINAS/cd_produto.php">Cadastrar Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="../PAGINAS/ver_produto.php">Produtos</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="d-flex justify-content-center">
+            <div class="form-container">
+                <form method="POST" action="../BANCO/METODOS/Entrada_Saida.php"
+                    class="border p-4 shadow rounded-5 bg-light">
+                    <h2 class="text-center mb-4">Registro de Movimentação</h2>
+
+                    <div class="mb-3">
+                        <label for="tipoMovimentacao" class="form-label">Tipo de Movimentação</label>
+                        <select name="tipoMovimentacao" class="form-control" id="tipoMovimentacao" required>
+                            <option value="">Selecione...</option>
+                            <option value="ENTRADA">Entrada</option>
+                            <option value="SAIDA">Saída</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="txtNomeProduto" class="form-label">Produto</label>
+                        <input type="text" name="txtNomeProduto" class="form-control" id="txtNomeProduto" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="txtQuantidade" class="form-label">Quantidade</label>
+                        <input type="number" name="txtQuantidade" class="form-control" id="txtQuantidade" step="0.01"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="txtData" class="form-label">Data</label>
+                        <input type="date" name="txtData" class="form-control" id="txtData" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="txtResponsavel" class="form-label">Responsável</label>
+                        <input type="text" name="txtResponsavel" class="form-control" id="txtResponsavel" required>
+                    </div>
+
+                    
+
+                    <h2 class="text-center mb-4">Detalhes Operacionais (Opcional)</h2>
+
+                    <div class="mb-3">
+                        <label for="txtLote" class="form-label">Lote</label>
+                        <input type="text" name="txtLote" class="form-control" id="txtLote">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="txtdata" class="form-label">Data</label>
+                        <input type="date" name="txtdata" class="form-control" id="txtdata">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="txtObservacoes" class="form-label">Observações</label>
+                        <input type="text" name="txtObservacoes" class="form-control" id="txtObservacoes">
+                    </div>
+
+                    <!-- Botões organizados horizontalmente em desktop, verticalmente em mobile -->
+                    <div class="d-flex justify-content-between mt-4 btn-group-mobile">
+                        <button type="button" class="btn btn-custom" style="width: 30%;">Cancelar</button>
+                        <button type="reset" class="btn btn-custom" style="width: 30%;">Limpar</button>
+                        <button type="submit" class="btn btn-custom" style="width: 30%;">Salvar</button>
+                    </div>
+                    <?php
+                    if (isset($_GET['sucesso'])) {
+                        echo "<p class='alert alert-success text-center mt-3'>Movimentação registrada com sucesso!</p>";
+                    } else if (isset($_GET['erro'])) {
+                        echo "<p class='alert alert-danger text-center mt-3'>Erro ao concluir movimentação. Verifique os dados.</p>";
+                    } else if (isset($_GET['aviso'])) {
+                        echo "<p class='alert alert-warning text-center mt-3'>Movimentação registrada, mas o produto não foi encontrado para atualização de estoque.</p>";
+                    }
+                    ?>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
